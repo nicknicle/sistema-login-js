@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(rgba(46, 44, 44, 0.5), rgba(78, 74, 74, 0.5)); /*, url('assets/img/rogstrix.webp') no-repeat*/
+    background-size: cover; /*Ajusta la imagen para que cubra todo sin deformarse*/
+    background-position: center; /*Centra la imagen*/
+    background-attachment: fixed; /*El fondo se queda quieto si haces scroll*/
+
+}
+.envoltura.active-popup {
+    transform: scale(1);
+}
+.envoltura .icon-close {
+    position: absolute;
+    top:0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: #162938;
+    font-size: 2em;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.envoltura {
+    position: relative; /*El menu no se mueve aun asi hagas scroll*/
+    width: 400px;
+    height: 440px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);  /*Efecto vidrio desenfocado*/
+    box-shadow: 0 0 30px rgb(0, 0, 0, .5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /*oculta formulario que no esta en uso*/
+    transform: scale(0); /*La caja empieza invisible esperando que js le de la clase para mostrarse*/
+}
+header {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between; /*Empuja el logo totalmente a la izquierda y lo demas a la derecha*/
+    align-items: center;
+    z-index: 99;
+}
+.navegador {
+    position: relative;
+    font-size: 1.1em;
+}
+.navegador a {
+    position: relative;
+    font-size: 1.1em;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+}
+.navegador .btnLogin-popup {
+    width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #fff;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 40px;
+}
+.envoltura .form-box.login {
+    transition: transform .18s ease;
+    transform: translateX(0);
+    visibility: visible;
+}
+.envoltura.active .form-box.login {
+    transition: none;    /*Cuando se activa el boton*/
+    transform: translateX(-400px);
+    visibility: hidden;
+}
+.envoltura .form-box.register {
+    position: absolute;
+    transition: none;
+    transform: translate(400px);
+    visibility: hidden;
+}
+.envoltura.active .form-box.register {
+    transition: transform .18s ease;
+    transform: translateX(0);
+    visibility: visible;
+}
+
+@media (max-width: 762px) {
+    header {
+        padding: 20px 40px;
+    }
+    .navegador {
+        display: none;
+    }
+}
+@media (max-width: 480px) {
+    .envoltura {
+        width: 90%;
+        height: 520px;
+        max-width: 400px;
+    }
+    .form-box {
+        padding: 25px;
+    }
+    .input-box {
+        margin: 20px 0;
+    }
+}
